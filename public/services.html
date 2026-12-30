@@ -1,0 +1,38 @@
+﻿function page($title,$hero,$desc,$body){
+@"
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title | Bazar Zroort</title>
+<meta name="description" content="$desc">
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div class="topbar"><div class="container row"><div>📧 <span data-biz-email>bazarzroort@gmail.com</span> &nbsp;|&nbsp; 💬 WhatsApp: <span data-biz-whatsapp>Set in Admin Panel</span></div><div><a href="/admin/">Admin Panel</a></div></div></div>
+<header><div class="container nav">
+  <a class="brand" href="/"><div class="brand-mark">BZ</div><div><span class="name">Bazar Zroort</span><span class="tag">Har Zaroorat, Ek Hi Jagah</span></div></a>
+  <nav class="nav-links"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/ai-tools.html">AI Tools</a><a href="/apps.html">Mobile Apps</a><a href="/courses.html">Courses</a><a href="/solutions.html">Business Solutions</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="/cart.html">🛒 <span class="cart-count" id="cartCount">0</span></a><button class="icon-btn menu-toggle" id="menuToggle">☰</button></div>
+</div><div class="container mobile-panel" id="mobilePanel"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/ai-tools.html">AI Tools</a><a href="/apps.html">Mobile Apps</a><a href="/courses.html">Courses</a><a href="/solutions.html">Business Solutions</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/cart.html">Cart</a></div></header>
+<section class="page-hero"><div class="container"><h1>$hero</h1><p>$desc</p></div></section>
+$body
+<footer><div class="container footer-grid">
+  <div class="footer-brand"><div class="name">BAZAR <em>ZROORT</em></div><p style="color:#ffd9a8;font-weight:700;margin:6px 0 10px">Har Zaroorat, Ek Hi Jagah</p><p class="small" style="color:#b9cada">All-in-one platform for shopping, services, AI tools, apps, courses and business solutions.</p></div>
+  <div><h4>Quick Links</h4><a href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/ai-tools.html">AI Tools</a><a href="/courses.html">Courses</a></div>
+  <div><h4>Support</h4><a href="/about.html">About Us</a><a href="/contact.html">Contact</a><a href="/shipping-policy.html">Shipping Policy</a><a href="/return-policy.html">Return & Refund</a></div>
+  <div><h4>Contact</h4><p class="small">Email: <span data-biz-email>bazarzroort@gmail.com</span></p><p class="small">WhatsApp: <span data-biz-whatsapp>Set in Admin Panel</span></p><p class="small"><a href="/privacy.html">Privacy Policy</a></p><p class="small"><a href="/terms.html">Terms</a></p></div>
+</div><div class="container footer-bottom"><div>© 2026 Bazar Zroort. All rights reserved.</div><div>Har Zaroorat, Ek Hi Jagah</div></div></footer>
+<a class="wa-float" data-wa-link href="#" title="WhatsApp">💬</a>
+<script src="/assets/js/app.js"></script></body></html>
+"@
+}
+page "Digital Services" "Digital Services" "Professional digital services to grow your business — ads, social media, websites, SEO and more." @'
+<section class="section"><div class="container">
+  <div class="section-head"><div><h2>Services That Grow Your Business</h2><p>From ads to websites — managed by Bazar Zroort. Contact us for a quote.</p></div><a class="btn" data-wa-link href="#">Get a Quote</a></div>
+  <div class="grid grid-3">
+    <div class="card feature"><div class="icon">🎯</div><h3>Google Ads Management</h3><p class="muted">Reach customers actively searching for your products/services with optimized Google Ads campaigns.</p><ul class="small muted"><li>Campaign setup & optimization</li><li>Keyword & budget strategy</li><li>Performance reporting</li></ul><a class="btn btn-outline" href="/contact.html?subject=Google%20Ads">Inquire</a></div>
+    <div class="card feature"><div class="icon">📣</div><h3>Meta Ads (Facebook & Instagram)</h3><p class="muted">Target the right audience on Facebook and Instagram with creative ads that convert.</p><ul class="small muted"><li>Audience targeting</li><li>Ad creatives & copy</li><li>Lead/sales campaigns</li></ul><a class="btn btn-outline" href="/contact.html?subject=Meta%20Ads">Inquire</a></div>
+    <div class="card feature"><div class="icon">📱</div><h3>Social Media Management</h3><p class="muted">Consistent posting, branding and engagement to build trust and grow your audience.</p><ul class="small muted"><li>Content planning</li><li>Post design & scheduling</li><li>Page management</li></ul><a class="btn btn-outline" href="/contact.html?subject=Social%20Media">Inquire</a></div>
+    <div class="card feature"><div class="icon">💻</div><h3>Website Development</h3><p class="muted">Fast, mobile-friendly, professional websites for your business or store.</p><ul class="small muted"><li>Business websites</li><li>E-commerce stores</li><li>Landing pages</li></ul><a class="btn btn-outline" href="/contact.html?subject=Website%20Development">Inquire</a></div>
+    <div class="card feature"><div class="icon">🔎</div><h3>SEO Services</h3><p class="muted">Improve your visibility on search engines with practical SEO foundations.</p><ul class="small muted"><li>On-page SEO</li><li>Technical basics</li><li>Content guidance</li></ul><a class="btn btn-outline" href="/contact.html?subject=SEO">Inquire</a></div>
+    <div class="card feature"><div class="icon">🚀</div><h3>Online Business Setup</h3><p class="muted">Start selling online with the right setup — store, payments, delivery and marketing.</p><ul class="small muted"><li>Store setup</li><li>Product/catalog guidance</li><li>Launch support</li></ul><a class="btn btn-outline" href="/contact.html?subject=Business%20Setup">Inquire</a></div>
+  </div>
+  <div class="notice" style="margin-top:22px">Services are managed by Admin (add/edit/remove). For custom pricing, click "Get a Quote" or WhatsApp us.</div>
+</div></section>
