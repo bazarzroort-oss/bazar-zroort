@@ -1,0 +1,45 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login | Bazar Zroort</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+body{background:linear-gradient(135deg,#0B2545,#163f6b);min-height:100vh;display:grid;place-items:center;padding:20px}
+.login{width:min(460px,100%);background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:32px}
+.login h1{margin:6px 0 4px;color:var(--navy)} .login p{color:var(--muted);margin-top:0}
+.logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--navy),#1e5a96);display:grid;place-items:center;color:var(--orange);font-size:1.6rem;font-weight:900}
+.err{display:none;background:#fff1f1;border:1px solid #f3caca;color:#a12626;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+.ok{display:none;background:#effaf2;border:1px solid #bfe5c8;color:#1f6a3a;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+label{margin-top:10px}
+.smallnote{font-size:.85rem;color:var(--muted);margin-top:14px;line-height:1.5}
+</style></head><body>
+  <div class="login">
+    <div class="logo">BZ</div>
+    <h1>Admin Panel</h1>
+    <p>Bazar Zroort — sign in to manage your business.</p>
+    <div id="err" class="err"></div>
+    <div id="ok" class="ok"></div>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" required placeholder="admin@example.com" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" type="password" required placeholder="Enter password" autocomplete="current-password">
+      <button class="btn" style="width:100%;margin-top:18px;justify-content:center" type="submit">Sign In</button>
+    </form>
+    <p class="smallnote"><strong>First-time setup:</strong> the first admin account is created securely during deployment (not from a public page). See <code>docs/PLAN.md</code> / deployment instructions. <br><br><a href="/" style="color:var(--orange);font-weight:700">← Back to website</a></p>
+  </div>
+<script>
+const form=document.getElementById('loginForm'); const err=document.getElementById('err');
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault(); err.style.display='none';
+  const email=document.getElementById('email').value.trim(); const password=document.getElementById('password').value;
+  const btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Signing in...';
+  try{
+    const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const d=await r.json();
+    if(!r.ok||!d.ok) throw new Error(d.error||'Login failed');
+    location.href='/admin/dashboard.html';
+  }catch(ex){ err.textContent=ex.message; err.style.display='block'; }
+  finally{ btn.disabled=false; btn.textContent='Sign In'; }
+});
+</script>
+</body></html>
