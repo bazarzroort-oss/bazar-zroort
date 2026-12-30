@@ -1,0 +1,49 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | Bazar Zroort</title>
+<meta name="description" content="Contact Bazar Zroort for orders, services, and business inquiries.">
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div class="topbar"><div class="container row"><div>📧 <span data-biz-email>bazarzroort@gmail.com</span></div><div><a href="/admin/">Admin Panel</a></div></div></div>
+<header><div class="container nav">
+  <a class="brand" href="/"><div class="brand-mark">BZ</div><div><span class="name">Bazar Zroort</span><span class="tag">Har Zaroorat, Ek Hi Jagah</span></div></a>
+  <nav class="nav-links"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/ai-tools.html">AI Tools</a><a href="/apps.html">Mobile Apps</a><a href="/courses.html">Courses</a><a href="/solutions.html">Business Solutions</a><a href="/about.html">About</a><a class="active" href="/contact.html">Contact</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="/cart.html">🛒 <span class="cart-count" id="cartCount">0</span></a><button class="icon-btn menu-toggle" id="menuToggle">☰</button></div>
+</div><div class="container mobile-panel" id="mobilePanel"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/contact.html">Contact</a></div></header>
+<section class="page-hero"><div class="container"><h1>Contact Us</h1><p>Have a question, order inquiry, or service request? We're here to help.</p></div></section>
+<section class="section"><div class="container">
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+    <div class="card"><div class="card-body">
+      <h3 style="margin-top:0;color:var(--navy)">Send a Message</h3>
+      <div id="msg" class="notice" style="display:none;margin-bottom:12px"></div>
+      <form id="contactForm">
+        <div class="form-row"><div><label>Name *</label><input id="name" required></div><div><label>Phone / WhatsApp</label><input id="phone"></div></div>
+        <div><label>Email</label><input id="email" type="email" value=""></div>
+        <div style="margin-top:10px"><label>Subject</label><input id="subject" placeholder="Order / Service / General"></div>
+        <div style="margin-top:10px"><label>Message *</label><textarea id="message" rows="5" required></textarea></div>
+        <button class="btn" style="margin-top:14px" type="submit">Send Message</button>
+      </form>
+    </div></div>
+    <div>
+      <div class="card"><div class="card-body">
+        <h3 style="margin-top:0;color:var(--navy)">Business Contact</h3>
+        <p><strong>Email:</strong> <span data-biz-email>bazarzroort@gmail.com</span></p>
+        <p><strong>WhatsApp:</strong> <span data-biz-whatsapp>Set in Admin Panel</span></p>
+        <p><strong>Phone:</strong> <span data-biz-phone>Set in Admin Panel</span></p>
+        <p><strong>Address:</strong> <span data-biz-address>Set in Admin Panel</span></p>
+        <a class="btn" style="background:#25D366" data-wa-link href="#">Chat on WhatsApp</a>
+      </div></div>
+      <div class="notice" style="margin-top:16px"><strong>Tip:</strong> For product orders, you can also place your order directly from the shop and checkout page.</div>
+    </div>
+  </div>
+</div></section>
+<footer><div class="container footer-bottom"><div>© 2026 Bazar Zroort.</div><div><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div></div></footer>
+<a class="wa-float" data-wa-link href="#" title="WhatsApp">💬</a>
+<script src="/assets/js/app.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', async (e)=>{
+  e.preventDefault(); const msg=document.getElementById('msg');
+  const payload={name:document.getElementById('name').value.trim(), phone:document.getElementById('phone').value.trim(), whatsapp:document.getElementById('phone').value.trim(), email:document.getElementById('email').value.trim(), subject:document.getElementById('subject').value.trim(), message:document.getElementById('message').value.trim(), type:'contact'};
+  try{ const r=await fetch('/api/public/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); const d=await r.json(); if(!r.ok||!d.ok) throw new Error(d.error||'Failed'); msg.style.display='block'; msg.textContent=d.message; e.target.reset(); }
+  catch(err){ msg.style.display='block'; msg.textContent=err.message + ' (Will work after DB is connected.)'; }
+});
+</script></body></html>
