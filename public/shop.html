@@ -1,0 +1,51 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Bazar Zroort</title>
+<meta name="description" content="Shop products at Bazar Zroort. Har Zaroorat, Ek Hi Jagah.">
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div class="topbar"><div class="container row"><div>📧 <span data-biz-email>bazarzroort@gmail.com</span> &nbsp;|&nbsp; 💬 WhatsApp: <span data-biz-whatsapp>Set in Admin Panel</span></div><div><a href="/admin/">Admin Panel</a></div></div></div>
+<header><div class="container nav">
+  <a class="brand" href="/"><div class="brand-mark">BZ</div><div><span class="name">Bazar Zroort</span><span class="tag">Har Zaroorat, Ek Hi Jagah</span></div></a>
+  <nav class="nav-links"><a href="/">Home</a><a class="active" href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/ai-tools.html">AI Tools</a><a href="/apps.html">Mobile Apps</a><a href="/courses.html">Courses</a><a href="/solutions.html">Business Solutions</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="/shop.html">🔎</a><a class="icon-btn" href="/account.html">👤</a><a class="icon-btn" href="/cart.html">🛒 <span class="cart-count" id="cartCount">0</span></a><button class="icon-btn menu-toggle" id="menuToggle">☰</button></div>
+</div><div class="container mobile-panel" id="mobilePanel"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/ai-tools.html">AI Tools</a><a href="/apps.html">Mobile Apps</a><a href="/courses.html">Courses</a><a href="/solutions.html">Business Solutions</a><a href="/contact.html">Contact</a><a href="/cart.html">Cart</a></div></header>
+
+<section class="page-hero"><div class="container"><h1>Shop</h1><p>Browse products from Bazar Zroort. Quality picks, clear prices, easy ordering.</p></div></section>
+<section class="section"><div class="container">
+  <div class="section-head"><div><h2>All Products</h2><p class="muted">Search and filter products. Only Bazar Zroort product codes are shown to customers.</p></div></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <input id="q" placeholder="Search product name or code (e.g. BZ-10001)" style="max-width:360px">
+    <select id="cat" style="max-width:240px"><option value="">All Categories</option></select>
+    <select id="sort" style="max-width:220px"><option value="new">Newest</option><option value="price_low">Price: Low to High</option><option value="price_high">Price: High to Low</option><option value="name">Name</option></select>
+    <button class="btn" id="searchBtn">Search</button>
+  </div>
+  <div id="products" class="grid grid-4"></div>
+  <div id="productsEmpty" class="notice" style="display:none;margin-top:16px">No products found yet. Products added from the Admin Panel (or imported from HHC) will appear here. Sample products are shown below when the database is empty.</div>
+</div></section>
+<footer><div class="container footer-bottom"><div>© 2026 Bazar Zroort. Har Zaroorat, Ek Hi Jagah.</div><div><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div></div></footer>
+<a class="wa-float" data-wa-link href="#" title="WhatsApp">💬</a>
+<script src="/assets/js/app.js"></script>
+<script>
+const sample=[
+ {bz_code:'BZ-10001',name:'Wireless Earbuds',short_description:'Quality sound for everyday use.',selling_price:2499,image_url:'',in_stock:1},
+ {bz_code:'BZ-10002',name:'Smart Watch',short_description:'Track your day with style.',selling_price:3999,image_url:'',in_stock:1},
+ {bz_code:'BZ-10003',name:'LED Ring Light',short_description:'Perfect for content creators.',selling_price:1850,image_url:'',in_stock:1},
+ {bz_code:'BZ-10004',name:'Everyday Carry Bag',short_description:'Durable, stylish, practical.',selling_price:2200,image_url:'',in_stock:1}
+];
+function card(p){ const price=BZ.money(p.discount_price||p.selling_price); const img=p.image_url?`<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`:`<div><div style="font-size:2.2rem">🛍️</div><div>Product Image</div></div>`; 
+ return `<div class="card product-card"><div class="img">${!p.in_stock?'<span class="p-badge" style="background:#888">Out of Stock</span>':''}${img}</div><div class="card-body"><h3>${p.name}</h3><p class="muted small">${p.short_description||''}</p><div class="p-meta"><div class="price">${price}</div><span class="code">${p.bz_code}</span></div><div style="margin-top:14px;display:flex;gap:8px"><button class="btn" style="padding:.7rem 1rem" ${p.in_stock?'':'disabled'} onclick='BZ.addToCart(${JSON.stringify({bz_code:p.bz_code,name:p.name,price:(p.discount_price||p.selling_price),image_url:p.image_url||"",source_type:"catalog"})})'>Add to Cart</button><a class="btn btn-outline" style="padding:.7rem 1rem" href="/product.html?code=${encodeURIComponent(p.bz_code)}">View</a></div></div></div>`;}
+async function load(){
+  const q=document.getElementById('q').value.trim(); const cat=document.getElementById('cat').value; const sort=document.getElementById('sort').value;
+  const params=new URLSearchParams(); if(q) params.set('q',q); if(cat) params.set('category',cat); if(sort) params.set('sort',sort);
+  let items=[];
+  try{ const r=await fetch('/api/public/products?'+params.toString()); if(r.ok){ const d=await r.json(); items=d.items||[]; (d.categories||[]).forEach(c=>{ if(![...document.getElementById('cat').options].some(o=>o.value==c.slug||o.value==String(c.id))){ const o=document.createElement('option'); o.value=c.id; o.textContent=c.name; document.getElementById('cat').appendChild(o);} }); }
+  }catch(e){ /* DB not connected yet */ }
+  if(!items.length && !q && !cat){ items=sample; document.getElementById('productsEmpty').style.display='block'; }
+  else if(!items.length){ document.getElementById('productsEmpty').style.display='block'; document.getElementById('productsEmpty').textContent='No products matched your search.'; }
+  else { document.getElementById('productsEmpty').style.display='none'; }
+  document.getElementById('products').innerHTML=items.map(card).join('');
+}
+document.getElementById('searchBtn').addEventListener('click', load);
+document.getElementById('q').addEventListener('keydown', e=>{ if(e.key==='Enter') load(); });
+load();
+</script></body></html>
