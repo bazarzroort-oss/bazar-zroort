@@ -1,0 +1,16 @@
+﻿{
+  "name": "bazar-zroort",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bazar Zroort - Har Zaroorat, Ek Hi Jagah. Cloudflare Pages + Functions + D1 platform.",
+  "scripts": {
+    "dev": "wrangler pages dev public --d1 DB=bazar-zroort-db",
+    "db:migrate:local": "wrangler d1 execute bazar-zroort-db --local --file=migrations/0001_init.sql",
+    "db:seed:local": "wrangler d1 execute bazar-zroort-db --local --file=migrations/0002_seed.sql",
+    "db:migrate:prod": "wrangler d1 execute bazar-zroort-db --remote --file=migrations/0001_init.sql",
+    "db:seed:prod": "wrangler d1 execute bazar-zroort-db --remote --file=migrations/0002_seed.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
