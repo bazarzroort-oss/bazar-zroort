@@ -1,0 +1,48 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Confirmed | Bazar Zroort</title>
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div class="topbar"><div class="container row"><div>📧 <span data-biz-email>bazarzroort@gmail.com</span></div><div><a href="/admin/">Admin Panel</a></div></div></div>
+<header><div class="container nav">
+  <a class="brand" href="/"><div class="brand-mark">BZ</div><div><span class="name">Bazar Zroort</span><span class="tag">Har Zaroorat, Ek Hi Jagah</span></div></a>
+  <nav class="nav-links"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/contact.html">Contact</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="/cart.html">🛒 <span class="cart-count" id="cartCount">0</span></a></div>
+</div></header>
+<section class="section"><div class="container" style="max-width:760px">
+  <div class="card"><div class="card-body" style="text-align:center;padding:40px 24px">
+    <div style="width:72px;height:72px;border-radius:50%;background:#eaf8ef;color:#1f7a4a;display:grid;place-items:center;font-size:2rem;margin:0 auto 14px">✓</div>
+    <h1 style="color:var(--navy);margin:0 0 8px">Order Placed Successfully</h1>
+    <p class="muted">Thank you for shopping with Bazar Zroort. We have received your order.</p>
+    <div id="orderBox" class="notice" style="text-align:left;margin:20px auto;max-width:520px">Loading order details...</div>
+    <p class="small muted">For manual payments (Bank/Easypaisa/JazzCash), your payment will be marked verified after Admin confirmation. For COD, please keep the payable amount ready at delivery.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+      <a class="btn" href="/shop.html">Continue Shopping</a>
+      <a class="btn" style="background:#25D366" id="waConfirm" href="#" target="_blank">Send on WhatsApp</a>
+    </div>
+  </div></div>
+</div></section>
+<footer><div class="container footer-bottom"><div>© 2026 Bazar Zroort.</div></div></footer>
+<script src="/assets/js/app.js"></script>
+<script>
+(async function(){
+  const order = BZ.param('order');
+  const box=document.getElementById('orderBox');
+  if(!order){ box.textContent='No order number found.'; return; }
+  let d=null;
+  try{ const r=await fetch('/api/public/order?order='+encodeURIComponent(order)); if(r.ok) d=await r.json(); }catch(e){}
+  if(d && d.ok){
+    const o=d.order;
+    box.innerHTML = `<div><strong>Order Number:</strong> ${o.order_number}</div>
+      <div><strong>Status:</strong> ${o.order_status}</div>
+      <div><strong>Payment:</strong> ${o.payment_method} (${o.payment_status})</div>
+      <div><strong>Subtotal:</strong> ${BZ.money(o.subtotal)}</div>
+      <div><strong>Delivery/Charges:</strong> ${BZ.money(Number(o.shipping_total)+Number(o.tax_total))}</div>
+      <div style="font-size:1.1rem;margin-top:6px"><strong>Total:</strong> ${BZ.money(o.grand_total)}</div>`;
+    const msg = encodeURIComponent(`Hello Bazar Zroort, I placed order ${o.order_number}. Total: Rs. ${o.grand_total}. Please confirm.`);
+    const waNum = (BZ.settings.whatsapp||'').replace(/[^0-9]/g,'');
+    document.getElementById('waConfirm').href = waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  } else {
+    box.innerHTML = `<div><strong>Order Number:</strong> ${order}</div><div class="small muted">Order saved. Detailed lookup will show after database connection.</div>`;
+  }
+})();
+</script></body></html>
