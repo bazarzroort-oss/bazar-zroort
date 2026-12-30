@@ -1,0 +1,54 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | Bazar Zroort</title>
+<meta name="description" content="View product details at Bazar Zroort.">
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div class="topbar"><div class="container row"><div>📧 <span data-biz-email>bazarzroort@gmail.com</span></div><div><a href="/admin/">Admin Panel</a></div></div></div>
+<header><div class="container nav">
+  <a class="brand" href="/"><div class="brand-mark">BZ</div><div><span class="name">Bazar Zroort</span><span class="tag">Har Zaroorat, Ek Hi Jagah</span></div></a>
+  <nav class="nav-links"><a href="/">Home</a><a class="active" href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/ai-tools.html">AI Tools</a><a href="/apps.html">Mobile Apps</a><a href="/courses.html">Courses</a><a href="/solutions.html">Business Solutions</a><a href="/contact.html">Contact</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="/cart.html">🛒 <span class="cart-count" id="cartCount">0</span></a><button class="icon-btn menu-toggle" id="menuToggle">☰</button></div>
+</div><div class="container mobile-panel" id="mobilePanel"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/cart.html">Cart</a><a href="/contact.html">Contact</a></div></header>
+<section class="section"><div class="container" id="wrap"><p class="muted">Loading product...</p></div></section>
+<footer><div class="container footer-bottom"><div>© 2026 Bazar Zroort. Har Zaroorat, Ek Hi Jagah.</div><div><a href="/shop.html">Back to Shop</a></div></div></footer>
+<a class="wa-float" data-wa-link href="#" title="WhatsApp">💬</a>
+<script src="/assets/js/app.js"></script>
+<script>
+const samples={
+ 'BZ-10001':{bz_code:'BZ-10001',name:'Wireless Earbuds',description:'Quality wireless earbuds for everyday use. Comfortable fit and clear sound. (Sample product — replace from Admin Panel.)',short_description:'Quality sound for everyday use.',selling_price:2499,image_url:'',in_stock:1,category_name:'Electronics'},
+ 'BZ-10002':{bz_code:'BZ-10002',name:'Smart Watch',description:'Smart watch for daily activity tracking and notifications. (Sample product — replace from Admin Panel.)',short_description:'Track your day with style.',selling_price:3999,image_url:'',in_stock:1,category_name:'Electronics'},
+ 'BZ-10003':{bz_code:'BZ-10003',name:'LED Ring Light',description:'LED ring light for content creators, video calls and product photos. (Sample product — replace from Admin Panel.)',short_description:'Perfect for content creators.',selling_price:1850,image_url:'',in_stock:1,category_name:'Accessories'},
+ 'BZ-10004':{bz_code:'BZ-10004',name:'Everyday Carry Bag',description:'Durable everyday carry bag with practical storage. (Sample product — replace from Admin Panel.)',short_description:'Durable, stylish, practical.',selling_price:2200,image_url:'',in_stock:1,category_name:'Fashion'}
+};
+async function load(){
+  const code = BZ.param('code'); const wrap=document.getElementById('wrap');
+  if(!code){ wrap.innerHTML='<div class="notice">No product code provided. <a href="/shop.html" style="color:var(--orange);font-weight:700">Go to Shop</a></div>'; return; }
+  let p=null;
+  try{ const r=await fetch('/api/public/product?code='+encodeURIComponent(code)); if(r.ok){ const d=await r.json(); p=d.item; } }catch(e){}
+  if(!p) p=samples[code.toUpperCase()];
+  if(!p){ wrap.innerHTML='<div class="notice">Product not found. <a href="/shop.html" style="color:var(--orange);font-weight:700">Back to Shop</a></div>'; return; }
+  const price=BZ.money(p.discount_price||p.selling_price);
+  const img=p.image_url?`<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:16px">`:`<div style="aspect-ratio:1/1;background:#f3f6fa;border-radius:16px;display:grid;place-items:center;font-size:4rem">🛍️</div>`;
+  document.title = p.name + ' | Bazar Zroort';
+  wrap.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+    <div class="card" style="padding:18px">${img}</div>
+    <div>
+      <span class="badge">${p.category_name||'Product'}</span>
+      <h1 style="margin:10px 0 6px;color:var(--navy)">${p.name}</h1>
+      <div class="muted" style="margin-bottom:8px">Product Code: <strong style="color:var(--navy)">${p.bz_code}</strong></div>
+      <div class="price" style="font-size:2rem;margin:10px 0">${price}</div>
+      <p style="line-height:1.8;color:#374151">${p.description||p.short_description||''}</p>
+      <p class="${p.in_stock?'':'muted'}" style="font-weight:700;color:${p.in_stock?'#1f7a4a':'#b45309'}">${p.in_stock?'In stock':'Out of stock'}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="addBtn" ${p.in_stock?'':'disabled'}>Add to Cart</button>
+        <a class="btn btn-outline" href="/cart.html">Go to Cart</a>
+        <a class="btn" style="background:#25D366" data-wa-link href="#">Order on WhatsApp</a>
+      </div>
+      <div class="notice" style="margin-top:18px"><strong>Delivery:</strong> Delivery charges are calculated at checkout based on your city and shipment type (configured by Admin). Final total is shown before placing order.</div>
+    </div>
+  </div>`;
+  document.getElementById('addBtn')?.addEventListener('click', ()=> BZ.addToCart({bz_code:p.bz_code,name:p.name,price:(p.discount_price||p.selling_price),image_url:p.image_url||'',source_type:'catalog',qty:1}));
+  BZ.loadPublicSettings();
+}
+load();
+</script></body></html>
