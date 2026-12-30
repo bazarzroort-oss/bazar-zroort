@@ -1,0 +1,77 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Bazar Zroort</title>
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div class="topbar"><div class="container row"><div>📧 <span data-biz-email>bazarzroort@gmail.com</span></div><div><a href="/admin/">Admin Panel</a></div></div></div>
+<header><div class="container nav">
+  <a class="brand" href="/"><div class="brand-mark">BZ</div><div><span class="name">Bazar Zroort</span><span class="tag">Har Zaroorat, Ek Hi Jagah</span></div></a>
+  <nav class="nav-links"><a href="/">Home</a><a class="active" href="/shop.html">Shop</a><a href="/contact.html">Contact</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="/cart.html">🛒 <span class="cart-count" id="cartCount">0</span></a><button class="icon-btn menu-toggle" id="menuToggle">☰</button></div>
+</div><div class="container mobile-panel" id="mobilePanel"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/cart.html">Cart</a></div></header>
+<section class="page-hero"><div class="container"><h1>Checkout</h1><p>Enter your details to place your order. Guest checkout is available.</p></div></section>
+<section class="section"><div class="container">
+  <div id="msg" class="notice" style="display:none;margin-bottom:16px"></div>
+  <div class="grid" style="grid-template-columns:1.2fr .8fr;gap:22px;align-items:start">
+    <div class="card"><div class="card-body">
+      <h3 style="margin-top:0;color:var(--navy)">Delivery Details</h3>
+      <form id="checkoutForm">
+        <div class="form-row"><div><label>Full Name *</label><input id="name" required></div><div><label>Mobile Number *</label><input id="phone" required placeholder="03xx-xxxxxxx"></div></div>
+        <div class="form-row"><div><label>WhatsApp Number</label><input id="whatsapp" placeholder="03xx-xxxxxxx"></div><div><label>City *</label><input id="city" required placeholder="e.g. Faisalabad"></div></div>
+        <div><label>Complete Delivery Address *</label><textarea id="address" rows="3" required></textarea></div>
+        <div style="margin-top:12px"><label>Order Notes (optional)</label><textarea id="notes" rows="2" placeholder="Any delivery note..."></textarea></div>
+        <h3 style="color:var(--navy);margin:20px 0 8px">Payment Method</h3>
+        <label style="font-weight:600"><input type="radio" name="pm" value="COD" checked style="width:auto"> Cash on Delivery (COD)</label>
+        <label style="font-weight:600"><input type="radio" name="pm" value="Bank Transfer" style="width:auto"> Bank Transfer (manual verification)</label>
+        <label style="font-weight:600"><input type="radio" name="pm" value="Easypaisa" style="width:auto"> Easypaisa (manual verification)</label>
+        <label style="font-weight:600"><input type="radio" name="pm" value="JazzCash" style="width:auto"> JazzCash (manual verification)</label>
+        <p class="small muted" style="margin-top:10px">Manual payments are marked as "pending verification" until Admin confirms receipt. Never send card details through chat. Online gateway can be added later only if a legitimate no-mandatory-subscription integration is approved.</p>
+        <button class="btn" type="submit" style="margin-top:10px">Place Order</button>
+      </form>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3 style="margin-top:0;color:var(--navy)">Your Order</h3>
+      <div id="summary"></div>
+    </div></div>
+  </div>
+</div></section>
+<footer><div class="container footer-bottom"><div>© 2026 Bazar Zroort.</div></div></footer>
+<script src="/assets/js/app.js"></script>
+<script>
+function renderSummary(){
+  const {items, subtotal}=BZ.cartTotals();
+  const el=document.getElementById('summary');
+  if(!items.length){ el.innerHTML='<p class="muted">Your cart is empty. <a href="/shop.html" style="color:var(--orange);font-weight:700">Shop now</a></p>'; return; }
+  el.innerHTML = items.map(i=>`<div style="display:flex;justify-content:space-between;gap:10px;margin:8px 0"><span>${i.name} <span class="muted">x ${i.qty}</span><div class="small muted">${i.bz_code}</div></span><strong>${BZ.money(i.price*i.qty)}</strong></div>`).join('') +
+  `<hr style="border:0;border-top:1px solid #eee;margin:12px 0">
+   <div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong>${BZ.money(subtotal)}</strong></div>
+   <div style="display:flex;justify-content:space-between;color:var(--muted);margin-top:6px"><span>Delivery</span><span>Calculated by Admin rules</span></div>
+   <p class="small muted" style="margin-top:10px">Final delivery/tax is confirmed by server-side rules at order placement. You will see the final total on confirmation.</p>`;
+}
+renderSummary();
+
+document.getElementById('checkoutForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const {items, subtotal}=BZ.cartTotals();
+  const msg=document.getElementById('msg');
+  if(!items.length){ msg.style.display='block'; msg.textContent='Your cart is empty.'; return; }
+  const payload={
+    customer_name:document.getElementById('name').value.trim(),
+    phone:document.getElementById('phone').value.trim(),
+    whatsapp:document.getElementById('whatsapp').value.trim(),
+    city:document.getElementById('city').value.trim(),
+    address:document.getElementById('address').value.trim(),
+    notes:document.getElementById('notes').value.trim(),
+    payment_method:document.querySelector('input[name="pm"]:checked').value,
+    items: items.map(i=>({bz_code:i.bz_code, qty:i.qty}))
+  };
+  const btn=e.target.querySelector('button'); btn.disabled=true; btn.textContent='Placing order...';
+  try{
+    const r=await fetch('/api/public/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    if(!r.ok||!d.ok) throw new Error(d.error||'Could not place order.');
+    localStorage.removeItem(BZ.storeKey); BZ.updateCartCount();
+    location.href='/order-confirmation.html?order='+encodeURIComponent(d.order.order_number);
+  }catch(err){ msg.style.display='block'; msg.textContent=err.message + ' (If the database is not connected yet, orders will work after Phase 2/3 deployment.)'; }
+  finally{ btn.disabled=false; btn.textContent='Place Order'; }
+});
+</script></body></html>
