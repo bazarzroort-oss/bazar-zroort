@@ -1,0 +1,16 @@
+﻿name = "bazar-zroort"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bazar-zroort-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "bazar-zroort-media"
+
+[vars]
+APP_NAME = "Bazar Zroort"
+APP_TAGLINE = "Har Zaroorat, Ek Hi Jagah"
