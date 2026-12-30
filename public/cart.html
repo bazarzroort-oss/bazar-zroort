@@ -1,0 +1,44 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | Bazar Zroort</title>
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div class="topbar"><div class="container row"><div>📧 <span data-biz-email>bazarzroort@gmail.com</span></div><div><a href="/admin/">Admin Panel</a></div></div></div>
+<header><div class="container nav">
+  <a class="brand" href="/"><div class="brand-mark">BZ</div><div><span class="name">Bazar Zroort</span><span class="tag">Har Zaroorat, Ek Hi Jagah</span></div></a>
+  <nav class="nav-links"><a href="/">Home</a><a class="active" href="/shop.html">Shop</a><a href="/services.html">Digital Services</a><a href="/contact.html">Contact</a></nav>
+  <div class="nav-actions"><a class="icon-btn" href="/cart.html">🛒 <span class="cart-count" id="cartCount">0</span></a><button class="icon-btn menu-toggle" id="menuToggle">☰</button></div>
+</div><div class="container mobile-panel" id="mobilePanel"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/cart.html">Cart</a></div></header>
+<section class="page-hero"><div class="container"><h1>Shopping Cart</h1><p>Review your items before checkout.</p></div></section>
+<section class="section"><div class="container">
+  <div id="cartWrap"></div>
+</div></section>
+<footer><div class="container footer-bottom"><div>© 2026 Bazar Zroort.</div><div><a href="/shop.html">Continue Shopping</a></div></div></footer>
+<script src="/assets/js/app.js"></script>
+<script>
+function render(){
+  const {items, subtotal} = BZ.cartTotals();
+  const wrap=document.getElementById('cartWrap');
+  if(!items.length){ wrap.innerHTML='<div class="card card-body"><h3 style="margin-top:0;color:var(--navy)">Your cart is empty</h3><p class="muted">Browse products and add them to your cart.</p><a class="btn" href="/shop.html">Go to Shop</a></div>'; return; }
+  const rows=items.map(i=>`<tr>
+    <td><strong>${i.name}</strong><div class="small muted">${i.bz_code}</div></td>
+    <td>${BZ.money(i.price)}</td>
+    <td style="max-width:120px"><input type="number" min="1" value="${i.qty}" onchange="BZ.updateQty('${i.bz_code}',this.value);render()"></td>
+    <td><strong>${BZ.money(i.price*i.qty)}</strong></td>
+    <td><button class="btn btn-outline" style="padding:.45rem .7rem" onclick="BZ.removeFromCart('${i.bz_code}');render()">Remove</button></td>
+  </tr>`).join('');
+  wrap.innerHTML=`<div class="grid" style="grid-template-columns:1.6fr .8fr;gap:22px;align-items:start">
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="card"><div class="card-body">
+      <h3 style="margin-top:0;color:var(--navy)">Order Summary</h3>
+      <div style="display:flex;justify-content:space-between;margin:10px 0"><span>Subtotal</span><strong>${BZ.money(subtotal)}</strong></div>
+      <div style="display:flex;justify-content:space-between;margin:10px 0;color:var(--muted)"><span>Delivery</span><span>Calculated at checkout</span></div>
+      <hr style="border:0;border-top:1px solid #eee;margin:14px 0">
+      <div style="display:flex;justify-content:space-between;margin:10px 0;font-size:1.1rem"><span><strong>Subtotal</strong></span><strong>${BZ.money(subtotal)}</strong></div>
+      <p class="small muted">Delivery charges and any applicable tax are confirmed at checkout based on your city and the Admin-configured shipping rules.</p>
+      <a class="btn" href="/checkout.html" style="width:100%;justify-content:center">Proceed to Checkout</a>
+      <a class="btn btn-outline" href="/shop.html" style="width:100%;justify-content:center;margin-top:10px">Continue Shopping</a>
+    </div></div>
+  </div>`;
+}
+render();
+</script></body></html>
