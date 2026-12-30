@@ -1,0 +1,126 @@
+﻿<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Bazar Zroort</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+body{background:#f4f7fb}
+.admin-shell{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+.sidebar{background:#0B2545;color:#fff;padding:20px 16px;position:sticky;top:0;align-self:start;min-height:100vh}
+.side-brand{display:flex;gap:12px;align-items:center;margin-bottom:20px;padding:6px 6px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.side-brand .logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}
+.side-brand .t{font-weight:900;line-height:1.1}.side-brand .t span{display:block;font-size:.72rem;color:#ffd9a8;margin-top:4px}
+.navgroup{margin:14px 0 6px;font-size:.72rem;color:#9fb3ca;text-transform:uppercase;letter-spacing:.8px;font-weight:800;padding:0 10px}
+.side-link{display:block;padding:10px 12px;border-radius:10px;color:#e6eef8;font-weight:600;margin:2px 0}
+.side-link:hover,.side-link.active{background:rgba(255,255,255,.1);color:#fff}
+.side-link .soon{float:right;font-size:.68rem;background:rgba(242,140,40,.25);color:#ffd9a8;padding:2px 6px;border-radius:999px}
+.main{padding:22px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;color:var(--navy);font-size:1.8rem}
+.card-pad{padding:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.stat-card .label{color:var(--muted);font-size:.82rem;font-weight:700}
+.stat-card .value{font-size:1.7rem;font-weight:900;color:var(--navy);margin-top:6px}
+.stat-card .sub{font-size:.78rem;color:#6b7280;margin-top:4px}
+.warn{background:#fff8ef;border:1px solid #ffd8ad;color:#8a4b00;padding:14px 16px;border-radius:12px;margin-bottom:16px}
+@media (max-width:1100px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.admin-shell{grid-template-columns:1fr}.sidebar{position:relative;min-height:auto}}
+</style></head><body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="side-brand"><div class="logo">BZ</div><div class="t">Bazar Zroort<span>Admin Panel</span></div></div>
+    <div class="navgroup">Overview</div>
+    <a class="side-link active" href="/admin/dashboard.html">Dashboard</a>
+    <div class="navgroup">Products</div>
+    <a class="side-link" href="#" onclick="return soon('HHC Products')">HHC Products <span class="soon">Phase 5</span></a>
+    <a class="side-link" href="#" onclick="return soon('Own Products')">Own Products <span class="soon">Phase 3</span></a>
+    <a class="side-link" href="#" onclick="return soon('Categories')">Product Categories <span class="soon">Phase 2</span></a>
+    <a class="side-link" href="#" onclick="return soon('Product Code Mapping')">Product Code Mapping <span class="soon">Phase 3</span></a>
+    <div class="navgroup">Pricing & Shipping</div>
+    <a class="side-link" href="#" onclick="return soon('Profit & Pricing')">Profit & Pricing <span class="soon">Phase 4</span></a>
+    <a class="side-link" href="#" onclick="return soon('Delivery Settings')">HHC Delivery Settings <span class="soon">Phase 4</span></a>
+    <div class="navgroup">Sales</div>
+    <a class="side-link" href="#" onclick="return soon('WhatsApp Bulk Post Manager')">WhatsApp Bulk Post <span class="soon">Phase 6</span></a>
+    <a class="side-link" href="#" onclick="return soon('Orders')">Orders <span class="soon">Phase 3</span></a>
+    <a class="side-link" href="#" onclick="return soon('Customers')">Customers <span class="soon">Phase 3</span></a>
+    <div class="navgroup">Content</div>
+    <a class="side-link" href="#" onclick="return soon('Digital Services')">Digital Services <span class="soon">Phase 7</span></a>
+    <a class="side-link" href="#" onclick="return soon('AI Tools')">AI Tools <span class="soon">Phase 7</span></a>
+    <a class="side-link" href="#" onclick="return soon('Mobile Apps')">Mobile Apps <span class="soon">Phase 7</span></a>
+    <a class="side-link" href="#" onclick="return soon('Courses')">Courses <span class="soon">Phase 7</span></a>
+    <a class="side-link" href="#" onclick="return soon('Business Solutions')">Business Solutions <span class="soon">Phase 7</span></a>
+    <a class="side-link" href="#" onclick="return soon('Inquiries')">Contact Inquiries <span class="soon">Phase 7</span></a>
+    <a class="side-link" href="#" onclick="return soon('Homepage')">Homepage Management <span class="soon">Phase 2</span></a>
+    <a class="side-link" href="#" onclick="return soon('Website Content')">Website Content <span class="soon">Phase 2</span></a>
+    <div class="navgroup">System</div>
+    <a class="side-link" href="#" onclick="return soon('Reports')">Sales & Profit Reports <span class="soon">Phase 4</span></a>
+    <a class="side-link" href="#" onclick="return soon('Settings')">Admin Settings <span class="soon">Phase 2</span></a>
+    <a class="side-link" href="#" onclick="return soon('Security')">Security Settings <span class="soon">Phase 2</span></a>
+    <a class="side-link" href="/" style="margin-top:14px">← View Website</a>
+    <a class="side-link" href="#" id="logoutBtn" style="color:#ffcfb0">Logout</a>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1>Dashboard</h1><div class="muted" id="welcome">Loading admin...</div></div>
+      <div><span class="badge">Phase 1 Foundation Live</span></div>
+    </div>
+    <div class="warn"><strong>Setup status:</strong> The website foundation and Admin login are ready. Full modules (products, pricing, shipping, HHC import, orders, WhatsApp manager) are being built phase-by-phase. No paid services are used. No real HHC orders will be submitted during testing.</div>
+    <div class="stat-grid" id="stats">
+      <div class="stat-card"><div class="label">Total Orders</div><div class="value" id="sOrders">0</div><div class="sub">All time</div></div>
+      <div class="stat-card"><div class="label">New Orders</div><div class="value" id="sNew">0</div><div class="sub">Needs review</div></div>
+      <div class="stat-card"><div class="label">Total Sales</div><div class="value" id="sSales">Rs. 0</div><div class="sub">From order snapshots</div></div>
+      <div class="stat-card"><div class="label">Estimated Profit</div><div class="value" id="sProfit">Rs. 0</div><div class="sub">From order snapshots</div></div>
+      <div class="stat-card"><div class="label">Products</div><div class="value" id="sProducts">0</div><div class="sub"><span id="sHhc">0</span> HHC / <span id="sOwn">0</span> Own</div></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1.4fr .9fr;gap:18px;margin-top:18px">
+      <div class="card"><div class="card-pad">
+        <h3 style="margin:0 0 10px;color:var(--navy)">Next build steps (roadmap)</h3>
+        <table>
+          <tr><th>Phase</th><th>What gets built</th><th>Status</th></tr>
+          <tr><td>Phase 1</td><td>Website foundation, branding, pages, hosting config</td><td><strong style="color:#1f7a4a">In progress / deployed base</strong></td></tr>
+          <tr><td>Phase 2</td><td>Database + Admin auth + settings + categories/content</td><td>Next</td></tr>
+          <tr><td>Phase 3</td><td>Products, cart, checkout, COD/manual payments, orders</td><td>Planned</td></tr>
+          <tr><td>Phase 4</td><td>Profit % (default/individual) + manual shipping rules</td><td>Planned</td></tr>
+          <tr><td>Phase 5</td><td>HHC API import/sync + BZ code mapping + safe order submit</td><td>Planned (needs your HHC API docs)</td></tr>
+          <tr><td>Phase 6</td><td>WhatsApp Bulk Post Manager (manual safe workflow)</td><td>Planned</td></tr>
+          <tr><td>Phase 7-8</td><td>Services/AI/Apps/Courses/Solutions + testing & final deploy</td><td>Planned</td></tr>
+        </table>
+      </div></div>
+      <div class="card"><div class="card-pad">
+        <h3 style="margin:0 0 10px;color:var(--navy)">Important free-plan notes</h3>
+        <ul class="small muted" style="line-height:1.8;padding-left:18px;margin:0">
+          <li>Cloudflare Pages/Workers/D1/R2 have <strong>free limits</strong> (not unlimited).</li>
+          <li>Workers/Functions: 100k requests/day (free). D1: 5M reads/day, 100k writes/day, 5GB storage.</li>
+          <li>R2: 10GB storage, 1M class-A / 10M class-B ops/month (free).</li>
+          <li>If limits are reached, service may pause until reset/cleanup.</li>
+          <li>No paid plan will be activated. You will be asked before any cost-causing action.</li>
+          <li>HHC API keys must be stored as server secrets (never in frontend).</li>
+        </ul>
+      </div></div>
+    </div>
+  </main>
+</div>
+<script>
+async function checkAuth(){
+  try{ const r=await fetch('/api/admin/me'); if(!r.ok) { location.href='/admin/'; return; }
+    const d=await r.json(); document.getElementById('welcome').textContent = 'Welcome, ' + (d.admin?.name||d.admin?.email||'Admin') + '. Manage Bazar Zroort from here.';
+  }catch(e){ location.href='/admin/'; }
+}
+async function loadStats(){
+  try{ const r=await fetch('/api/admin/stats'); if(!r.ok) return; const d=await r.json();
+    const n = (v)=>Number(v||0).toLocaleString('en-PK');
+    document.getElementById('sOrders').textContent=n(d.total_orders);
+    document.getElementById('sNew').textContent=n(d.new_orders);
+    document.getElementById('sSales').textContent='Rs. '+n(d.total_sales);
+    document.getElementById('sProfit').textContent='Rs. '+n(d.estimated_profit);
+    document.getElementById('sProducts').textContent=n(d.total_products);
+    document.getElementById('sHhc').textContent=n(d.hhc_products);
+    document.getElementById('sOwn').textContent=n(d.own_products);
+  }catch(e){ /* DB not connected yet - keep zeros */ }
+}
+function soon(name){ alert(name + ' will be available in its planned phase. The foundation is being built step by step.'); return false; }
+document.getElementById('logoutBtn').addEventListener('click', async (e)=>{ e.preventDefault(); await fetch('/api/admin/logout',{method:'POST'}); location.href='/admin/'; });
+checkAuth(); loadStats();
+</script>
+</body></html>
